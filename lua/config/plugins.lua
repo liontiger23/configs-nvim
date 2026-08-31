@@ -109,6 +109,14 @@ require('packer').startup(function(use)
   -- Haskell LSP integration
   use 'mrcjkb/haskell-tools.nvim'
 
+  use {
+    "scalameta/nvim-metals",
+    requires = {
+      "nvim-lua/plenary.nvim",
+      "mfussenegger/nvim-dap",
+    },
+  }
+
   -- Automatically set up your configuration after cloning packer.nvim
   -- Put this at the end after all plugins
   if packer_bootstrap then
