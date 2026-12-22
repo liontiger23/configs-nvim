@@ -7,6 +7,9 @@ vim.opt.fileencodings = "utf-8,ucs-bom,cp1251,koi8-r,default,latin1"
 -- Disable forced default indentation of 4 spaces in markdown files
 vim.g.markdown_recommended_style = 0
 
+-- Fix scaladoc comment continuation
+vim.g.scala_scaladoc_indent = 1
+
 vim.opt.tabstop = 2
 vim.opt.shiftwidth = 2
 vim.opt.expandtab = true
