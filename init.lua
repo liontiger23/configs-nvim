@@ -6,3 +6,4 @@
 --]])
 
 require('config')
+require('ext')
