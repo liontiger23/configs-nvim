@@ -29,6 +29,8 @@ require('mason-lspconfig').setup {
   ensure_installed = {'lua_ls', 'pyright'},
 }
 
+require('dapui').setup()
+
 ------------
 -- Lua
 ------------
@@ -115,9 +117,14 @@ vim.api.nvim_create_autocmd('FileType', {
 
 local metals_config = require("metals").bare_config()
 
--- Example of settings
+-- TEMP (metals #404 local testing): run the locally-published patched Bloop
+-- (feat/debug-working-directory: workingDirectory support). Metals itself
+-- fetches and starts it (ch.epfl.scala:bloop-frontend_2.12 from ~/.ivy2/local).
+-- Re-run `sbt frontend/publishLocal` in repos/bloop after pulling new commits.
+-- Remove once bloop 2.1.3+ with these changes is released.
 metals_config.settings = {
   showImplicitArguments = true,
+  bloopVersion = "2.1.2-131-a2f85942-SNAPSHOT",
 }
 
 -- *READ THIS*
@@ -131,31 +138,15 @@ metals_config.settings = {
 metals_config.capabilities = require("cmp_nvim_lsp").default_capabilities()
 
 -- Debug settings if you're using nvim-dap
---local dap = require("dap")
---
---dap.configurations.scala = {
---  {
---    type = "scala",
---    request = "launch",
---    name = "RunOrTest",
---    metals = {
---      runType = "runOrTestFile",
---      --args = { "firstArg", "secondArg", "thirdArg" }, -- here just as an example
---    },
---  },
---  {
---    type = "scala",
---    request = "launch",
---    name = "Test Target",
---    metals = {
---      runType = "testTarget",
---    },
---  },
---}
---
---metals_config.on_attach = function(client, bufnr)
---  require("metals").setup_dap()
---end
+
+-- Launch configurations live in the project's .vscode/launch.json —
+-- nvim-dap reads it automatically on dap.continue() / :DapNew (relative to
+-- nvim's working directory, so start nvim from the project root).
+-- Requires the metals-cwd branch of nvim-metals (forwards cwd/buildTarget).
+
+metals_config.on_attach = function(client, bufnr)
+  require("metals").setup_dap()
+end
 
 -- Autocmd that will actually be in charging of starting the whole thing
 local nvim_metals_group = vim.api.nvim_create_augroup("nvim-metals", { clear = true })

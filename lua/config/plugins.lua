@@ -60,6 +60,12 @@ require('packer').startup(function(use)
   -- Displaying color of corresponding RGB codes
   use 'norcalli/nvim-colorizer.lua'
 
+  -- Markdown preview
+  use {
+    "iamcco/markdown-preview.nvim",
+    run = function() vim.fn["mkdp#util#install"]() end,
+  }
+
   -- Fuzzy search
   use { 'ibhagwan/fzf-lua',
     -- optional for icon support
@@ -109,12 +115,21 @@ require('packer').startup(function(use)
   -- Haskell LSP integration
   use 'mrcjkb/haskell-tools.nvim'
 
+  -- TEMP (metals #404 local testing): fork branch that forwards cwd/buildTarget
+  -- from launch.json to metals.debug-adapter-start. Switch back to
+  -- scalameta/nvim-metals once the change lands upstream.
   use {
-    "scalameta/nvim-metals",
+    "liontiger23/nvim-metals",
+    branch = "metals-cwd",
     requires = {
       "nvim-lua/plenary.nvim",
       "mfussenegger/nvim-dap",
     },
+  }
+
+  use {
+    "rcarriga/nvim-dap-ui",
+    requires = {"mfussenegger/nvim-dap", "nvim-neotest/nvim-nio"}
   }
 
   -- Automatically set up your configuration after cloning packer.nvim
