@@ -17,6 +17,9 @@ fzf_lua.setup {
       }
     }
   },
+  git = {
+    diff = { formatter = false },
+  },
 }
 fzf_lua.register_ui_select()
 
